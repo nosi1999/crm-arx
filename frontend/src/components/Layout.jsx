@@ -13,22 +13,36 @@ export default function Layout() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Navbar */}
-      <nav className="bg-white shadow">
+      <nav className="bg-white shadow sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-8 py-4 flex justify-between items-center">
           <div className="flex items-center gap-8">
-            <h1 className="text-2xl font-bold text-blue-600">CRM ARX</h1>
+            <h1 className="text-2xl font-bold text-blue-600 cursor-pointer hover:text-blue-700" onClick={() => navigate('/')}>
+              CRM ARX
+            </h1>
             <div className="flex gap-6">
               <button
                 onClick={() => navigate('/')}
-                className="text-gray-700 hover:text-blue-600 font-medium"
+                className="text-gray-700 hover:text-blue-600 font-medium transition"
               >
-                Dashboard
+                📊 Dashboard
               </button>
               <button
                 onClick={() => navigate('/leads')}
-                className="text-gray-700 hover:text-blue-600 font-medium"
+                className="text-gray-700 hover:text-blue-600 font-medium transition"
               >
-                Leads
+                📋 Leads
+              </button>
+              <button
+                onClick={() => navigate('/kanban')}
+                className="text-gray-700 hover:text-blue-600 font-medium transition"
+              >
+                🎯 Kanban
+              </button>
+              <button
+                onClick={() => navigate('/reports')}
+                className="text-gray-700 hover:text-blue-600 font-medium transition"
+              >
+                📈 Relatórios
               </button>
             </div>
           </div>
@@ -40,7 +54,7 @@ export default function Layout() {
             </div>
             <button
               onClick={handleLogout}
-              className="text-red-600 hover:text-red-800 font-medium"
+              className="text-red-600 hover:text-red-800 font-medium transition"
             >
               Sair
             </button>

@@ -5,6 +5,8 @@ import Dashboard from './pages/Dashboard';
 import Leads from './pages/Leads';
 import LeadDetail from './pages/LeadDetail';
 import NovoLead from './pages/NovoLead';
+import Kanban from './pages/Kanban';
+import Reports from './pages/Reports';
 import Layout from './components/Layout';
 
 function PrivateRoute({ children }) {
@@ -29,6 +31,8 @@ export default function App() {
           <Route path="/leads" element={<Leads />} />
           <Route path="/leads/novo" element={<NovoLead />} />
           <Route path="/leads/:id" element={<LeadDetail />} />
+          <Route path="/kanban" element={<Kanban />} />
+          <Route path="/reports" element={<Reports />} />
         </Route>
       </Routes>
     </BrowserRouter>
