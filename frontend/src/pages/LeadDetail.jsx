@@ -2,6 +2,30 @@ import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import api from '../api';
 
+function getScoreColor(score) {
+  if (score >= 80) return 'bg-green-100 border-green-300 text-green-800';
+  if (score >= 60) return 'bg-blue-100 border-blue-300 text-blue-800';
+  if (score >= 40) return 'bg-yellow-100 border-yellow-300 text-yellow-800';
+  if (score >= 20) return 'bg-orange-100 border-orange-300 text-orange-800';
+  return 'bg-red-100 border-red-300 text-red-800';
+}
+
+function getScoreEmoji(score) {
+  if (score >= 80) return '🔥';
+  if (score >= 60) return '⭐';
+  if (score >= 40) return '📈';
+  if (score >= 20) return '⏳';
+  return '❌';
+}
+
+function getScoreText(score) {
+  if (score >= 80) return 'Quente - Pronto para fechar!';
+  if (score >= 60) return 'Promissor - Continuar negociando';
+  if (score >= 40) return 'Em progresso - Qualificar mais';
+  if (score >= 20) return 'Frio - Precisa de ação';
+  return 'Perdido - Considerar arquivar';
+}
+
 export default function LeadDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -10,6 +34,7 @@ export default function LeadDetail() {
   const [editMode, setEditMode] = useState(false);
   const [formData, setFormData] = useState({});
   const [novaNota, setNovaNota] = useState('');
+  const [score, setScore] = useState(null);
 
   useEffect(() => {
     fetchLead();
@@ -20,6 +45,10 @@ export default function LeadDetail() {
       const response = await api.get(`/leads/${id}`);
       setLead(response.data);
       setFormData(response.data);
+
+      // Buscar score
+      const scoreResponse = await api.get(`/leads/${id}/score`);
+      setScore(scoreResponse.data.score);
     } catch (err) {
       console.error('Erro ao carregar lead:', err);
     } finally {
@@ -191,6 +220,31 @@ export default function LeadDetail() {
 
         {/* Sidebar */}
         <div>
+          <div className={`bg-white rounded-lg shadow p-6 mb-6 border-2 ${score ? getScoreColor(score) : 'border-gray-200'}`}>
+            <h3 className="font-bold text-gray-800 mb-4">🤖 Score de Fechamento</h3>
+            <div className="text-center">
+              <div className="text-5xl font-bold mb-2">{score ? `${score}` : '-'}</div>
+              <div className="text-3xl mb-2">{score ? getScoreEmoji(score) : '⏳'}</div>
+              <p className="font-semibold text-gray-800 mb-2">{score ? getScoreText(score) : 'Calculando...'}</p>
+
+              {score && (
+                <div className="mt-4">
+                  <div className="w-full bg-gray-300 rounded-full h-3">
+                    <div
+                      className={`h-3 rounded-full transition-all ${
+                        score >= 80 ? 'bg-green-500' :
+                        score >= 60 ? 'bg-blue-500' :
+                        score >= 40 ? 'bg-yellow-500' :
+                        score >= 20 ? 'bg-orange-500' : 'bg-red-500'
+                      }`}
+                      style={{ width: `${score}%` }}
+                    ></div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
           <div className="bg-white rounded-lg shadow p-6 mb-6">
             <h3 className="font-bold text-gray-800 mb-4">Informações Adicionais</h3>
             <div className="space-y-3 text-sm">

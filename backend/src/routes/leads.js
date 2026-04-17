@@ -1,6 +1,7 @@
 import express from 'express';
 import { get, all, run } from '../db.js';
 import { verificarToken } from './auth.js';
+import { calcularScore } from '../services/scoringAI.js';
 
 const router = express.Router();
 
@@ -142,6 +143,16 @@ router.get('/dashboard/stats', verificarToken, async (req, res) => {
     `);
 
     res.json(stats);
+  } catch (err) {
+    res.status(500).json({ erro: err.message });
+  }
+});
+
+// Obter score de um lead
+router.get('/:id/score', verificarToken, async (req, res) => {
+  try {
+    const score = await calcularScore(req.params.id);
+    res.json({ score });
   } catch (err) {
     res.status(500).json({ erro: err.message });
   }
